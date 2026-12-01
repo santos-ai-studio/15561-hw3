@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Sales Questions</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1f; --muted: #5f6368;
+    --accent: #2a7ab9; --border: #e3e3e0; --note-bg: #eef5fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 48px; padding-bottom: 8px; }
+  h1 { font-size: 2rem; margin: 0 0 8px; }
+  header p { color: var(--muted); margin: 0 0 16px; }
+  nav a { color: var(--accent); margin-right: 16px; text-decoration: none; font-weight: 600; }
+  section {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 28px; margin: 28px 0;
+  }
+  .num { color: var(--accent); font-weight: 700; font-size: .85rem;
+         text-transform: uppercase; letter-spacing: .06em; }
+  h2 { font-size: 1.5rem; margin: 4px 0 20px; }
+  h3 { font-size: .95rem; text-transform: uppercase; letter-spacing: .04em;
+       color: var(--muted); margin: 22px 0 6px; }
+  p, ul { margin: 0 0 8px; }
+  ul { padding-left: 20px; }
+  figure { margin: 20px 0 8px; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+  .finding { font-size: 1.1rem; font-weight: 600; }
+  .implication { background: var(--note-bg); border-left: 4px solid var(--accent);
+                 padding: 12px 16px; border-radius: 6px; }
+  footer { color: var(--muted); font-size: .9rem; padding-bottom: 48px; }
+  code { background: var(--note-bg); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Three questions about Northwind's sales</h1>
+  <p>Analysis of 830 orders (2,155 order lines, $1.27M revenue after discounts) from the Northwind sample database, July 1996 to May 1998.</p>
+  <nav>
+    <a href="#q1">1. Discounts</a>
+    <a href="#q2">2. Concentration</a>
+    <a href="#q3">3. Late shipping</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="q1">
+  <div class="num">Question 1</div>
+  <h2>Do discounts lead to bigger orders, or just lower revenue?</h2>
+
+  <h3>Why it matters</h3>
+  <p>Every discount gives away money. It only pays off if customers buy enough extra to make up for the lower price.</p>
+
+  <h3>Approach</h3>
+  <ul>
+    <li>Revenue for each order line = price × quantity × (1 − discount).</li>
+    <li>Compared the average units per line at each discount level (0%, 5%, 10%, 15%, 20%, 25%).</li>
+    <li>For a fairer test, compared each product with itself: the same product's discounted lines vs. its full-price lines.</li>
+    <li>Checked the result against chance by shuffling the discount labels 1,000 times.</li>
+  </ul>
+
+  <figure>
+    <img src="charts/q1_discounts.png" alt="Bar chart: average units per order line is 21.7 at 0% discount and between 25 and 28 at every discount level from 5% to 25%.">
+    <figcaption>Average units per order line by discount level. Levels with fewer than 20 lines are left out.</figcaption>
+  </figure>
+
+  <h3>Main finding</h3>
+  <p class="finding">Discounts do go with bigger orders: the same product sells a median of 25% more units when discounted. But a 5% discount works about as well as a 25% one.</p>
+  <ul>
+    <li>Average units per line: 21.7 at full price vs. 25–28 with a discount.</li>
+    <li>Orders with any discount average $1,702 vs. $1,375 for orders without one.</li>
+    <li>Discounts cost $88,666 in total, about 7% of revenue.</li>
+    <li>The lift is very unlikely to be chance (none of 1,000 shuffles matched it).</li>
+  </ul>
+
+  <h3>Business implication</h3>
+  <p class="implication">Keep small discounts, but cap them. Moving 15–25% discounts down to around 5% would likely keep most of the extra volume while giving away much less money. Test this before rolling it out, since this data shows a pattern, not proof that discounts cause the bigger orders.</p>
+</section>
+
+<section id="q2">
+  <div class="num">Question 2</div>
+  <h2>How much revenue depends on the top customers and countries?</h2>
+
+  <h3>Why it matters</h3>
+  <p>If a few customers or markets bring in most of the money, losing one of them would hurt badly. Knowing this shows where to focus account management and where the business is exposed.</p>
+
+  <h3>Approach</h3>
+  <ul>
+    <li>Added up revenue per customer and per country.</li>
+    <li>Ranked them from largest to smallest and measured the share of total revenue the top ones hold.</li>
+  </ul>
+
+  <figure>
+    <img src="charts/q2_concentration.png" alt="Left: cumulative revenue curve showing the top 18 customers hold 60% of revenue. Right: bar chart of top 10 countries led by the USA at 19.4%, Germany at 17.9% and Austria at 10.1%.">
+    <figcaption>Left: running total of revenue as customers are added from biggest to smallest. Right: each country's share of revenue.</figcaption>
+  </figure>
+
+  <h3>Main finding</h3>
+  <p class="finding">Revenue is concentrated: the top 20% of customers bring in 60% of revenue, and three countries bring in almost half.</p>
+  <ul>
+    <li>Top 5 customers: 33% of revenue. Top 10: 45%. Top 18 of 89: 60%.</li>
+    <li>The three biggest customers (QUICK-Stop, Ernst Handel, Save-a-lot Markets) each bring in $104K–$110K.</li>
+    <li>USA (19%), Germany (18%) and Austria (10%) together: 47%.</li>
+  </ul>
+
+  <h3>Business implication</h3>
+  <p class="implication">Protect the top accounts with dedicated attention, because losing even one of the top three would cut revenue by about 8%. At the same time, grow mid-sized customers and smaller markets to reduce dependence on a handful of buyers and countries.</p>
+</section>
+
+<section id="q3">
+  <div class="num">Question 3</div>
+  <h2>How often are orders shipped late, and does it vary by shipper or employee?</h2>
+
+  <h3>Why it matters</h3>
+  <p>Late deliveries hurt customer trust. If one shipper or employee is clearly worse, fixing that is an easy win.</p>
+
+  <h3>Approach</h3>
+  <ul>
+    <li>Marked an order as late when its ship date was after its required date.</li>
+    <li>Left out the 21 orders that have not shipped yet.</li>
+    <li>Calculated the late rate for each shipper and each employee.</li>
+    <li>Checked whether the differences were bigger than chance by shuffling the "late" labels 5,000 times.</li>
+  </ul>
+
+  <figure>
+    <img src="charts/q3_late_shipping.png" alt="Left: late rates by shipper, from 3.6% to 5.1%. Right: late rates by employee, from 1.7% to 9.5%. A dashed line marks the 4.6% company average.">
+    <figcaption>Share of shipped orders that were late. Labels show late orders out of total orders. The dashed line is the company average.</figcaption>
+  </figure>
+
+  <h3>Main finding</h3>
+  <p class="finding">Late shipping is rare (4.6% of orders), and the differences between shippers and employees are small enough to be chance.</p>
+  <ul>
+    <li>37 of 809 shipped orders were late, by 6.4 days on average.</li>
+    <li>Shippers range from 3.6% (Federal Shipping) to 5.1% (United Package), well within chance.</li>
+    <li>Employees range from 1.7% to 9.5%. The highest, Anne Dodsworth, is only 4 late orders out of 42, and the gap is not clearly beyond chance either.</li>
+  </ul>
+
+  <h3>Business implication</h3>
+  <p class="implication">No urgent change is needed: there is no evidence that switching shippers or retraining a specific employee would help. Keep tracking late rates, and look again if any one person or shipper stays above average as more orders come in. The bigger risk is the 6-day average delay when an order is late, so warning customers early may matter more than who ships it.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Made with Python (pandas and matplotlib). The analysis is in <code>analyze_northwind.py</code>, and the data comes from the Northwind sample database. These are patterns in past data, not proof of cause and effect.</p>
+</footer>
+
+</body>
+</html>

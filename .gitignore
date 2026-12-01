@@ -1,0 +1,9 @@
+# Python virtual environment (each person creates their own)
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# macOS folder settings
+.DS_Store
