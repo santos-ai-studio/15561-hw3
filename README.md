@@ -39,7 +39,7 @@ macOS and Linux; Windows notes follow.
 **1. Download the project**
 
 ```bash
-git clone https://github.com/<your-username>/15561-hw3.git
+git clone https://github.com/santos-ai-studio/15561-hw3.git
 cd 15561-hw3
 ```
 
